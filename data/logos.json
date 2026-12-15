@@ -35,6 +35,10 @@
 "from": "https://digi.kansalliskirjasto.fi/favicon.ico",
 "src": "assets/logos/digi-fi.ico"
 },
+"gita-press": {
+"from": "https://www.gitapress.org/favicon.ico",
+"src": "assets/logos/gita-press.ico"
+},
 "gutenberg": {
 "from": "https://icons.duckduckgo.com/ip3/www.gutenberg-museum.de.ico",
 "src": "assets/logos/gutenberg.ico"
