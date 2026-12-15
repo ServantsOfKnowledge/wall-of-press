@@ -67,16 +67,16 @@ def ask(q, timeout):
     return None
 
 
-def fetch(flt):
+def fetch(flt, whole=True, budget=BUDGET):
     """The whole world in one query; if no server answers, 20x30 degree boxes until the time budget runs out."""
     start, skipped = time.time(), []
-    got = ask(f'[out:json][timeout:1500][maxsize:2000000000];{flt};out center tags;', 1600)
+    got = ask(f'[out:json][timeout:1500][maxsize:2000000000];{flt};out center tags;', 1600) if whole else None
     if got is not None:
         return got, skipped
     got = []
     for s in range(-60, 80, 20):
         for w in range(-180, 180, 30):
-            part = ask(f'[out:json][timeout:600];{flt}({s},{w},{s + 20},{w + 30});out center tags;', 700) if time.time() - start < BUDGET else None
+            part = ask(f'[out:json][timeout:600];{flt}({s},{w},{s + 20},{w + 30});out center tags;', 700) if time.time() - start < budget else None
             if part is None:
                 skipped.append([s, w, s + 20, w + 30])
             got += part or []
@@ -134,8 +134,9 @@ def main(wall, out):
     known = [r[:3] for r in world] + [[a['name'], a['lat'], a['lon']] for a in hand if a.get('lat') is not None]
     onmap = {r[4] for r in world} | {a['wikidata'] for a in hand if a.get('wikidata')}
     elements, skipped = [], []
-    for flt in cfg['filter'] if isinstance(cfg['filter'], list) else [cfg['filter']]:  # several small queries answer where one key-regex query times out
-        got, miss = fetch(flt)
+    flts = cfg['filter'] if isinstance(cfg['filter'], list) else [cfg['filter']]
+    for flt in flts:  # several queries: boxes only (the whole-world try times out on all servers), sharing one time budget so the 120-minute step ends
+        got, miss = fetch(flt, len(flts) == 1, BUDGET / len(flts))
         elements += got; skipped += [b for b in miss if b not in skipped]
     rows = scout(elements, known, onmap, cfg)
     try:  # boxes Overpass did not answer this week keep last week's finds; a sharp drop (a half-answered query) keeps them all
