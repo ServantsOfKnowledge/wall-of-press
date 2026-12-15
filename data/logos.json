@@ -28,8 +28,12 @@
 "src": "assets/logos/deccan-herald.png"
 },
 "delpher": {
-"from": "https://icons.duckduckgo.com/ip3/www.delpher.nl.ico",
-"src": "assets/logos/delpher.ico"
+"from": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Delpher_logo.svg/330px-Delpher_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
+"src": "assets/logos/delpher.png"
+},
+"digi-fi": {
+"from": "https://digi.kansalliskirjasto.fi/favicon.ico",
+"src": "assets/logos/digi-fi.ico"
 },
 "gutenberg": {
 "from": "https://icons.duckduckgo.com/ip3/www.gutenberg-museum.de.ico",
@@ -43,9 +47,25 @@
 "from": "https://hatchshowprint.com/images/favicon.ico",
 "src": "assets/logos/hatch.ico"
 },
+"hemeroteca-madrid": {
+"from": "https://icons.duckduckgo.com/ip3/www.madrid.es.ico",
+"src": "assets/logos/hemeroteca-madrid.ico"
+},
+"hemeroteca-mexico": {
+"from": "https://icons.duckduckgo.com/ip3/www.hndm.unam.mx.ico",
+"src": "assets/logos/hemeroteca-mexico.ico"
+},
+"ifz-dortmund": {
+"from": "https://www.dortmund.de/assets-v2/package/dist/www/assets/favicons/favicon-180.png",
+"src": "assets/logos/ifz-dortmund.png"
+},
 "ipm": {
 "from": "https://images.squarespace-cdn.com/content/v1/60416644b68a5453a868e856/1614899185958-9JE1LAQJDSS19MQ98BZT/favicon.ico?format=100w",
 "src": "assets/logos/ipm.jpg"
+},
+"klingspor": {
+"from": "http://www.klingspor-museum.de/apple-touch-icon.png",
+"src": "assets/logos/klingspor.png"
 },
 "lyon": {
 "from": "https://www.imprimerie.lyon.fr/sites/micg/files/arobas_1.gif",
@@ -68,8 +88,8 @@
 "src": "assets/logos/museum-printing.png"
 },
 "newspapersg": {
-"from": "https://icons.duckduckgo.com/ip3/eresources.nlb.gov.sg.ico",
-"src": "assets/logos/newspapersg.ico"
+"from": "https://upload.wikimedia.org/wikipedia/commons/3/31/NewspaperSG_logo.webp?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail_unscaled",
+"src": "assets/logos/newspapersg.webp"
 },
 "newspark": {
 "from": "https://newspark.jp/favicon.ico",
@@ -94,6 +114,14 @@
 "saoa": {
 "from": "https://icons.duckduckgo.com/ip3/www.jstor.org.ico",
 "src": "assets/logos/saoa.ico"
+},
+"smail": {
+"from": "https://www.nts.org.uk/includes/dist/icons/apple-icon-180x180.png",
+"src": "assets/logos/smail.png"
+},
+"soncino": {
+"from": "https://www.comune.jesi.an.it/o/jesi-theme/images/favicon.ico",
+"src": "assets/logos/soncino.ico"
 },
 "st-bride": {
 "from": "https://sbf.org.uk/apple-icon.png?apple-icon.16lw9rwf504tf.png",
