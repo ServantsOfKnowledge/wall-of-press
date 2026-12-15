@@ -33,7 +33,8 @@ WALLS = {
     # leisure=hackerspace covers hackerspaces, makerspaces and fab labs; the hackerspace=* subtag (makerspace, fablab, ...) helps sort them
     'makerspaces': {'filter': 'nwr["leisure"="hackerspace"]["name"]', 'min': 200, 'other': 'makerspace', 'kinds': [('fablab', r'fab ?lab|fablab|fabrication lab'), ('bio', r'\bbio|biohack|diybio|genspace|wetlab'), ('school', r'school|library|bibliot|universit|college|campus|tinker|student|vidyalaya'), ('hackerspace', r'hack|chaos|\bccc\b|c-base')]},
     # museums, libraries and archives named for newspapers, printing or type; commercial print shops (craft=printer) are left out
-    'press': {'filter': 'nwr["name"~"newspaper|zeitung|presse|press museum|press archive|printing|druck|imprim|imprenta|stampa|typograph|tipograf|gutenberg|hemeroteca|letterpress|type foundry|schriftgie|lettergiet|krant",i][~"^(tourism|amenity|office|heritage)$"~"^(museum|library|archive|archives|yes|1|2|3|4)$"]',
+    'press': {'filter': ['nwr["tourism"="museum"]["name"~"newspaper|zeitung|presse|press museum|printing|druck|imprim|imprenta|stampa|typograph|tipograf|gutenberg|letterpress|type foundry|schriftgie|lettergiet|krant",i]',
+                         'nwr["amenity"="library"]["name"~"newspaper|zeitung|presse|hemeroteca|krant|press archive",i]'],
               'min': 20, 'other': 'press',
               'kinds': [('foundry', r'foundry|schriftgie|lettergiet|fonderie'), ('letterpress', r'letterpress'), ('museum', r'museum|museo|mus[ée]e|muzeum'),
                         ('newspaper', r'newspaper|zeitung|presse|hemerotec|krant|gazette|journal'), ('printing', r'print|druck|imprim|imprenta|typo|tipogra|stampa|gutenberg')]},
@@ -132,7 +133,10 @@ def main(wall, out):
         pass
     known = [r[:3] for r in world] + [[a['name'], a['lat'], a['lon']] for a in hand if a.get('lat') is not None]
     onmap = {r[4] for r in world} | {a['wikidata'] for a in hand if a.get('wikidata')}
-    elements, skipped = fetch(cfg['filter'])
+    elements, skipped = [], []
+    for flt in cfg['filter'] if isinstance(cfg['filter'], list) else [cfg['filter']]:  # several small queries answer where one key-regex query times out
+        got, miss = fetch(flt)
+        elements += got; skipped += [b for b in miss if b not in skipped]
     rows = scout(elements, known, onmap, cfg)
     try:  # boxes Overpass did not answer this week keep last week's finds; a sharp drop (a half-answered query) keeps them all
         before = json.load(open(out))[wall]

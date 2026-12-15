@@ -93,6 +93,8 @@ WALLS = {
         'drop': r'^$',
         'chain': False, 'other': 'press',
         # subclasses of the museum roots can reach far: a museum joins only if its name or class says press, print or type
+        # "type foundry" on Wikidata is mostly digital font companies (Adobe, Dalton Maag...): a foundry joins only if its own name says foundry
+        'foundry_name': r'foundr|gie(ss|ß)erei|gjuteri|fonderie|fundici|gieterij|stempel|nebiolo',
         'museum_name': r'newspaper|zeitung|presse|\bpress|print|druck|imprim|imprent|stampa|typo|tipogra|gutenberg|schrift|letter|journal|news|gazette|krant|plantin|book|buch|livre|libro',
     },
 }
@@ -176,6 +178,8 @@ def main(wall, out):
             kind = kind_of(name + ' ' + label, cfg['kinds'], cfg['other'])
             if kind == 'museum' and cfg.get('museum_name') and not re.search(cfg['museum_name'], name + ' ' + label, re.I):  # a press class passes; a broad museum class needs a press name
                 continue
+            if kind == 'foundry' and cfg.get('foundry_name') and not re.search(cfg['foundry_name'], name, re.I):
+                continue
             seen[key] = [name, round(float(point[2]), 4), round(float(point[1]), 4), b.get('countryLabel', {}).get('value', ''), key, kind]
         time.sleep(0.3)
     for phrase in cfg.get('search', []):  # items whose class is not under a root, found by name
@@ -222,6 +226,7 @@ if __name__ == '__main__':
         assert [kind_of(n, p['kinds'], 'press') for n in ('Gutenberg-Museum', 'Type Archive', 'Enschedé lettergieterij', 'Chronicling America', 'Hemeroteca Municipal de Madrid', 'Plantin-Moretus')] == ['museum', 'press', 'foundry', 'digital', 'newspaper', 'printing']
         assert re.search(p['name'], 'Zeitungsarchiv Dortmund', re.I) and not re.search(p['name'], 'Expressway Museum', re.I)
         assert re.search(p['museum_name'], 'Musée de l’imprimerie de Lyon', re.I) and not re.search(p['museum_name'], 'Stadtmuseum Leonding', re.I)
+        assert re.search(p['foundry_name'], 'Berlingska Stilgjuteriet', re.I) and not re.search(p['foundry_name'], 'Dalton Maag', re.I)
         print('ok')
     else:
         main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else f'data/world-{sys.argv[1]}.json')
