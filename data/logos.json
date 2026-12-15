@@ -1,1 +1,114 @@
-{}
+{
+"aas": {
+"from": "https://www.americanantiquarian.org/sites/default/files/favicons/apple-touch-icon.png",
+"src": "assets/logos/aas.png"
+},
+"anno": {
+"from": "https://anno.onb.ac.at/themes/annoalex/favicon.ico",
+"src": "assets/logos/anno.ico"
+},
+"basel-paper": {
+"from": "https://icons.duckduckgo.com/ip3/www.papiermuseum.ch.ico",
+"src": "assets/logos/basel-paper.png"
+},
+"bna": {
+"from": "https://icons.duckduckgo.com/ip3/www.britishnewspaperarchive.co.uk.ico",
+"src": "assets/logos/bna.ico"
+},
+"chronicling": {
+"from": "https://icons.duckduckgo.com/ip3/chroniclingamerica.loc.gov.ico",
+"src": "assets/logos/chronicling.ico"
+},
+"crl": {
+"from": "https://www.crl.edu/sites/default/files/stacks_style_editor/img/favicon/crl_brandmark.ico",
+"src": "assets/logos/crl.ico"
+},
+"deccan-herald": {
+"from": "https://www.deccanherald.com/apple-touch-icon.png",
+"src": "assets/logos/deccan-herald.png"
+},
+"delpher": {
+"from": "https://icons.duckduckgo.com/ip3/www.delpher.nl.ico",
+"src": "assets/logos/delpher.ico"
+},
+"gutenberg": {
+"from": "https://icons.duckduckgo.com/ip3/www.gutenberg-museum.de.ico",
+"src": "assets/logos/gutenberg.ico"
+},
+"hamilton": {
+"from": "https://woodtype.org/cdn/shop/files/favicon-32x32_32x32.png?v=1614712990",
+"src": "assets/logos/hamilton.png"
+},
+"hatch": {
+"from": "https://hatchshowprint.com/images/favicon.ico",
+"src": "assets/logos/hatch.ico"
+},
+"ipm": {
+"from": "https://images.squarespace-cdn.com/content/v1/60416644b68a5453a868e856/1614899185958-9JE1LAQJDSS19MQ98BZT/favicon.ico?format=100w",
+"src": "assets/logos/ipm.jpg"
+},
+"lyon": {
+"from": "https://www.imprimerie.lyon.fr/sites/micg/files/arobas_1.gif",
+"src": "assets/logos/lyon.gif"
+},
+"malayala-manorama": {
+"from": "https://img-mm.manoramaonline.com/content/dam/mm/mo/config-assets/mm-favicon180x180.png",
+"src": "assets/logos/malayala-manorama.png"
+},
+"mh-type": {
+"from": "https://arionpress.com/wp-content/uploads/2024/05/cropped-android-chrome-512x512-1-180x180.png",
+"src": "assets/logos/mh-type.png"
+},
+"mumbai-samachar": {
+"from": "https://bombaysamachar.com/uploads/mumbai-samachar_fav_icon.jpg",
+"src": "assets/logos/mumbai-samachar.jpg"
+},
+"museum-printing": {
+"from": "https://museumofprinting.org/apple-touch-icon.png",
+"src": "assets/logos/museum-printing.png"
+},
+"newspapersg": {
+"from": "https://icons.duckduckgo.com/ip3/eresources.nlb.gov.sg.ico",
+"src": "assets/logos/newspapersg.ico"
+},
+"newspark": {
+"from": "https://newspark.jp/favicon.ico",
+"src": "assets/logos/newspark.ico"
+},
+"papers-past": {
+"from": "https://icons.duckduckgo.com/ip3/paperspast.natlib.govt.nz.ico",
+"src": "assets/logos/papers-past.ico"
+},
+"plantin": {
+"from": "https://www.museumplantinmoretus.be/favicon.ico",
+"src": "assets/logos/plantin.ico"
+},
+"printing-tokyo": {
+"from": "https://www.printing-museum.org/assets/img/favicon/apple-touch-icon.png",
+"src": "assets/logos/printing-tokyo.png"
+},
+"retronews": {
+"from": "https://www.retronews.fr/favicon.ico?favicon.239nsiy6hmtg6.ico",
+"src": "assets/logos/retronews.ico"
+},
+"saoa": {
+"from": "https://icons.duckduckgo.com/ip3/www.jstor.org.ico",
+"src": "assets/logos/saoa.ico"
+},
+"st-bride": {
+"from": "https://sbf.org.uk/apple-icon.png?apple-icon.16lw9rwf504tf.png",
+"src": "assets/logos/st-bride.png"
+},
+"the-hindu": {
+"from": "https://www.thehindu.com/apple-touch-icon.png",
+"src": "assets/logos/the-hindu.png"
+},
+"tipoteca": {
+"from": "http://www.tipoteca.it/site/wp-content/uploads/2016/09/tipoteca_144x144.png",
+"src": "assets/logos/tipoteca.png"
+},
+"trove": {
+"from": "https://icons.duckduckgo.com/ip3/trove.nla.gov.au.ico",
+"src": "assets/logos/trove.png"
+}
+}
